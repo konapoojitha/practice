@@ -283,8 +283,6 @@ int hp(int (*fptr)(int,int))
     (*fptr)(2,5);
     return 0;
 }
-
-
 int main()
 {
     hp(test1);
@@ -411,13 +409,16 @@ pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
 int count = 0;
 int turn = 0;  // 0 for even, 1 for odd
 
-void* print_even(void* arg) {
-    while (count < NUM) {
+void* print_even(void* arg)
+{
+    while (count < NUM)
+    {
         pthread_mutex_lock(&mutex);
         while (turn != 0)
             pthread_cond_wait(&cond, &mutex);
 
-        if (count < NUM && count % 2 == 0) {
+        if (count < NUM && count % 2 == 0)
+        {
             printf("%d is even\n", count);
             count++;
             turn = 1;
@@ -429,13 +430,16 @@ void* print_even(void* arg) {
     return NULL;
 }
 
-void* print_odd(void* arg) {
-    while (count < NUM) {
+void* print_odd(void* arg)
+{
+    while (count < NUM)
+    {
         pthread_mutex_lock(&mutex);
         while (turn != 1)
             pthread_cond_wait(&cond, &mutex);
 
-        if (count < NUM && count % 2 == 1) {
+        if (count < NUM && count % 2 == 1)
+        {
             printf("%d is odd\n", count);
             count++;
             turn = 0;
@@ -447,7 +451,8 @@ void* print_odd(void* arg) {
     return NULL;
 }
 
-int main() {
+int main()
+{
     pthread_t t1, t2;
 
     pthread_create(&t1, NULL, print_even, NULL);
@@ -520,31 +525,38 @@ int main()
 #include <stdlib.h>
 #include <string.h>
 
-int main() {
+int main()
+{
     char str[100], sub[20];
     int i, j, count = 0;
 
     printf("Enter main string: ");
     fgets(str, 100, stdin);  
     int len = strlen(str);
-    if (len > 0 && str[len - 1] == '\n') {
+    if (len > 0 && str[len - 1] == '\n')
+    {
         str[len - 1] = '\0';
     }
 
     printf("Enter substring to search: ");
     fgets(sub, 20, stdin);  
-    len = strlen(sub);  // FIXED: apply strlen to sub
-    if (len > 0 && sub[len - 1] == '\n') {
+    len = strlen(sub);  
+    if (len > 0 && sub[len - 1] == '\n')
+    {
         sub[len - 1] = '\0';
     }
 
-    for (i = 0; str[i] != '\0'; i++) {
-        for (j = 0; sub[j] != '\0'; j++) {
-            if (str[i + j] != sub[j]) {
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        for (j = 0; sub[j] != '\0'; j++)
+        {
+            if (str[i + j] != sub[j])
+            {
                 break;
             }
         }
-        if (sub[j] == '\0') {
+        if (sub[j] == '\0')
+        {
             count++;
         }
     }
