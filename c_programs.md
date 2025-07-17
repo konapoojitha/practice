@@ -1157,4 +1157,68 @@ int main()
    printf("%ld\n",sizeof(struct size));
 }
 ```
-### 39.
+### 39.convert decimal to binary
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num;
+    printf("enter the number:\n");
+    scanf("%d",&num);
+    int bin[32];
+    int i = 0;
+    while(num > 0)
+    {
+        bin[i++] = num%2;
+        num=num/2;
+    }
+    for(int j = i-1;j>=0;j--)
+    {
+        printf("%d",bin[j]);
+    }
+}
+
+or
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num,base = 1,bin = 0,rem = 0;
+    printf("enter the number:\n");
+    scanf("%d",&num);
+    while(num > 0)
+    {
+        rem = num % 2;
+        bin = bin + (base * rem);
+        num = num/2;
+        base = base * 10;
+    }
+    printf("binary:%d ",bin);
+}
+```
+### 40.convert binary to decimal
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num,base = 1,bin = 0,rem = 0;
+    printf("enter the number:\n");
+    scanf("%d",&num);
+    while(num > 0)
+    {
+        rem = num % 10;
+        bin = bin + (base * rem);
+        num = num/10;
+        base = base * 2;
+    }
+    printf("binary:%d ",bin);
+}
+```
+### 41.how many bits to be toggled to change from one number to another number
+```c
+
