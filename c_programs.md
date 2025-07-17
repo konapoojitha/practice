@@ -1139,4 +1139,22 @@ int main()
    printf("%ld\n",sizeof(struct size));
 }
 ```
-### 38.
+### 38.find the size of structure
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+struct size{
+    int a;
+    char b;
+    long c;
+    char d;
+    double e;
+};
+
+int main()
+{
+   printf("%ld\n",sizeof(struct size));
+}
+```
+### 39.
