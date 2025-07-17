@@ -1212,13 +1212,35 @@ int main()
     while(num > 0)
     {
         rem = num % 10;
-        bin = bin + (base * rem);
+        dec = dec + (base * rem);
         num = num/10;
         base = base * 2;
     }
-    printf("binary:%d ",bin);
+    printf("binary:%d ",dec);
 }
 ```
 ### 41.how many bits to be toggled to change from one number to another number
 ```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num1,num2,count = 0;
+    printf("enter the number:\n");
+    scanf("%d",&num1);
+    printf("enter the 2nd number to be change:\n");
+    scanf("%d",&num2);
+    int res_diff = num1^num2;
+    while(res_diff)
+    {
+        if(res_diff & 1 )
+        {
+            count++;
+        }
+        res_diff>>=1;
+    }
+    printf("number of bits to be toggled:%d\n",count);
+}
+```
 
