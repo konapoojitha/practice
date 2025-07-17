@@ -789,3 +789,354 @@ int main()
     list_display();
 }
 ```
+### 25.Allocate memory for string dynamically
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    char *str;
+    int n;
+    printf("enter n value: ");
+    scanf("%d ",&n);
+    str = (char *)malloc(n*sizeof(char));
+    printf("enter the string\n");
+    //getchar();
+    fgets(str,n+1,stdin);
+    printf("%s",str);
+}
+```
+### 26.two strings equal or not
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    char str1[100],str2[100];
+    printf("enter the 1st string:\n");
+    scanf("%s",str1);
+    printf("enter the 2nd sring:\n");
+    scanf("%s",str2);
+    int size1 = strlen(str1);
+    int size2 = strlen(str2);
+    int flag = 0;
+    if(size1 != size2)
+    {
+        printf("string lenghths are not equal\n");
+    }
+    for(int i = 0;str1[i] != '\0';i++)
+    {
+        if(str1[i] != str2[i])
+        {
+            flag = 1;
+            break;
+        }
+    } 
+    if(flag == 0)
+    {
+        printf("strings are equal\n");
+    }
+    else
+    {
+        printf("strings are not equal\n");
+    }
+}
+```
+### 27.string palindrome or not
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    char str[100];
+    printf("enter the string:\n");
+    scanf("%s",str);
+    int size = strlen(str);
+    int flag = 0;
+    for(int i = 0;str[i] != size/2;i++)
+    {
+        if(str[i] != str[size - 1])
+        {
+            flag = 1;
+            break;
+        }
+        size--;
+    }
+    if(flag == 0)
+    {
+        printf("palidrome\n");
+    }
+    else
+    {
+        printf("not palindrome\n");
+    }
+}
+```
+### 28.remove duplicate characters in a string
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    char str[100];
+    printf("enter the string:\n");
+    scanf("%s",str);
+    int size = strlen(str);
+    for(int i = 0;str[i] != '\0';i++)
+    {
+        for(int j = i+1;str[j] != '\0';)
+        {
+            if(str[i] == str[j])
+            {
+                 for (int k = j; str[k] != '\0'; k++)
+                 {
+                    str[k] = str[k + 1];
+                 }
+            }
+            else
+            {
+                j++;
+            }
+        }
+    }
+    printf("%s ",str);
+}
+```
+### 29.Program to find length of the string without using strlen()
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int strlength(char *str)
+{
+    int count = 0;
+    while(*str != '\0')
+    {
+        count++;
+        str++;
+    }
+    return count;
+}
+int main()
+{
+    char str[100];
+    printf("enter the string:\n");
+    scanf("%s",str);
+    int len = strlength(str);
+    printf("length of a string: %d\n",len);
+}
+```
+### 30.Count number of vowels and consonants in a string
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h>
+
+int main()
+{
+    char str[100];
+    printf("enter the string:\n");
+    scanf("%s",str);
+    int vcount = 0;
+    int ccount=0;
+    for(int i = 0;str[i] != '\0';i++)
+    {
+       str[i] = tolower(str[i]);
+        if(str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u')
+        {
+           vcount++;
+        }
+        else
+        {
+            ccount++;
+        }
+    }
+    printf("vowels count : %d\n",vcount);
+    printf("consonants count : %d\n",ccount);
+}
+```
+### 31.Addition two numbers using bitwise
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num1,num2;
+    printf("enter the numbers:\n");
+    scanf("%d%d",&num1,&num2);
+    while(num2 != 0)
+    {
+        int carry = num1 & num2;
+        num1 = num1^num2;
+        num2 = carry << 1;
+    }
+    
+    printf("sum : %d\n",num1);
+}
+```
+### 32.Multiplication of two numbers 
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num1,num2;
+    printf("enter the numbers:\n");
+    scanf("%d%d",&num1,&num2);
+    int result = 0;
+    while(num2 > 0)
+    {
+        if(num2&1)
+        {
+            result += num1;
+        }
+        
+        num1 <<= 1;
+        num2 >>= 1;
+    }
+    printf("mul = %d\n",result);
+}
+```
+### 33.subtraction of two numbers
+```c
+code
+```
+### 34.count substrings in a string
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    char str[100];
+    char substr[100];
+
+    printf("Enter a string:\n");
+    scanf("%s", str);
+
+    printf("Enter the substring:\n");
+    scanf("%s", substr);
+
+    int count = 0;
+    int i, j;
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        for(j = 0; substr[j] != '\0'; j++)
+        {
+            if(str[i + j] != substr[j])
+                break;
+        }
+
+        if(substr[j] == '\0')
+        {
+            count++;
+        }
+    }
+
+    if(count)
+    {
+        printf("Substring found %d time(s)\n", count);
+    }
+    else
+    {
+        printf("Substring not found\n");
+    }
+
+    return 0;
+}
+```
+### 35.program to sum adjacent elements of an array and print highest element
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int n,sum=0,maxsum=0;
+    printf("enter the number of elements:\n");
+    scanf("%d",&n);
+    int arr[n];
+    for(int i = 0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+    for(int i = 0;i<n-1;i++)
+    {
+        sum = arr[i] + arr[i+1];
+        if(sum > maxsum)
+        {
+            maxsum = sum;
+        }
+    }
+    
+    printf("sum :%d\n",maxsum);
+}
+```
+### 36.Find the two non-repeating elements in an array where every other element repeats twice.
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int n;
+    printf("enter the number of elements:\n");
+    scanf("%d",&n);
+    int arr[n];
+    for(int i = 0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+    printf("non repeated elements:\n");
+    for(int i = 0;i<n;i++)
+    {
+        int flag = 0;
+        for(int j = 0;j<n;j++)
+        {
+            if(i !=j && arr[i] == arr[j])
+            {
+                flag = 1;
+                break;
+            }
+        }
+        if(flag == 0)
+        {
+            printf("%d ",arr[i]);
+        }
+    }
+}
+```
+### 37.find the size of structure
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+struct size{
+    char a;
+    long b;
+    int c;
+    char d;
+    short e;
+    char f;
+};
+
+int main()
+{
+   printf("%ld\n",sizeof(struct size));
+}
+```
+### 38.
