@@ -537,7 +537,6 @@ int main()
     {
         str[len - 1] = '\0';
     }
-
     printf("Enter substring to search: ");
     fgets(sub, 20, stdin);  
     len = strlen(sub);  
@@ -1241,6 +1240,22 @@ int main()
         res_diff>>=1;
     }
     printf("number of bits to be toggled:%d\n",count);
+}
+```
+### 42.largest of three numbers using ternary operator
+```c
+#include <stdio.h>
+
+int main() 
+{
+    int a,b,c;
+    printf("enter the values of a,b,c:\n");
+    scanf("%d%d%d",&a,&b,&c);
+    
+    int max = (a > b) ? ((a > c) ? a : c) : ((b > c) ? b : c);
+    
+    printf("Maximum value is: %d\n", max);
+    return 0;
 }
 ```
 
