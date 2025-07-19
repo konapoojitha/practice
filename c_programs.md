@@ -1258,4 +1258,55 @@ int main()
     return 0;
 }
 ```
+### 43.Find the longest word in a string
+```c
+#include <stdio.h>
+
+int main() 
+{
+    char str[100], longest[100];
+    int i = 0, max = 0, start = 0;
+    int curr_len = 0, max_start = 0;
+
+    printf("Enter the string:\n");
+    fgets(str, 100, stdin);
+
+    while (str[i] != '\0') {
+        if (str[i] == '\n') {
+            str[i] = '\0';
+            break;
+        }
+        i++;
+    }
+
+    i = 0;
+    while (1) {
+        if (str[i] != ' ' && str[i] != '\0') {
+            curr_len++;
+        } else {
+            if (curr_len > max) {
+                max = curr_len;
+                max_start = start;
+            }
+            curr_len = 0;
+            start = i + 1;
+        }
+
+        if (str[i] == '\0')
+            break;
+
+        i++;
+    }
+
+    for (i = 0; i < max; i++) {
+        longest[i] = str[max_start + i];
+    }
+    longest[i] = '\0';
+
+    printf("The longest word is: %s\n", longest);
+    printf("Length of the longest word: %d\n", max);
+
+    return 0;
+}
+```
 
