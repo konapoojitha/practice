@@ -1335,4 +1335,41 @@ int main()
 	}
 }
 ```
+### 45.highest sum of 4 consecutive elements and print sum and those elements
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+	int n,sum = 0,maxsum = 0,pos;
+	printf("enter the number of elements:\n");
+	scanf("%d",&n);
+	int arr[n];
+	for(int i = 0;i<n;i++)
+	{
+	    scanf("%d",&arr[i]);
+	}
+	for(int i = 0;i<=n-4;i++)
+	{
+	    sum = 0;
+	    for(int j = i;j<i+4;j++)
+	    {
+	        sum += arr[j];
+	    }
+	    if(sum > maxsum)
+	    {
+	        pos = i;
+	        maxsum = sum;
+	    }
+	}
+	printf("elemnts:\n");
+	for(int i = pos;i< pos+4;i++)
+	{
+	    printf("%d ",arr[i]);
+	}
+	printf("max sum :\n%d\n",maxsum);
+}
+```
+
 
