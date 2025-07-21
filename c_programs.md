@@ -1371,5 +1371,33 @@ int main()
 	printf("max sum :\n%d\n",maxsum);
 }
 ```
+### 46.swap adjacent 4 bits in a 32 bit
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdint.h>
+
+uint32_t swap_bytes(uint32_t x)
+{
+    uint32_t result = 0;
+    
+    result |= (x & 0x0000000F) << 4;
+    result |= (x & 0x000000F0) >> 4;
+    result |= (x & 0x00000F00) << 4;
+    result |= (x & 0x0000F000) >> 4;
+    result |= (x & 0x000F0000) << 4;
+    result |= (x & 0x00F00000) >> 4;
+    result |= (x & 0x0F000000) << 4;
+    result |= (x & 0xF0000000) >> 4;
+    return result; 
+}
+int main()
+{
+    uint32_t x = 0x12345678;
+    x = swap_bytes(x);
+    printf("%x\n",x);
+    return 0;
+}
+```
 
 
