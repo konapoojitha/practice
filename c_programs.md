@@ -1309,4 +1309,30 @@ int main()
     return 0;
 }
 ```
+### 44.Clear a rightmost set bit
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+	int num,mask = 0;
+	printf("enter the number:\n");
+	scanf("%d",&num);
+	if(num > 0)
+	{
+		for(int i = 0; i<32; i++)
+		{
+			mask = 1<<i;
+			if(num & mask)
+			{
+				num = num & (~mask);
+				break;
+			}
+
+		}
+        printf("result : %d",num);
+	}
+}
+```
 
