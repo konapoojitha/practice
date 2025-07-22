@@ -956,6 +956,32 @@ int main()
     printf("length of a string: %d\n",len);
 }
 ```
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdint.h>
+
+int strlength(char str[])
+{
+    int i = 0;
+    //int length = 0;
+    for( i = 0;str[i] != '\0';i++)
+    {
+    //   length++;
+         
+    }
+    return i;
+}
+
+int main()
+{
+    char str[20];
+    printf("enter the string:\n");
+    scanf("%s",str);
+    int res = strlength(str);
+    printf("length of the string:%d\n",res);
+}
+```
 ### 30.Count number of vowels and consonants in a string
 ```c
 #include<stdio.h>
