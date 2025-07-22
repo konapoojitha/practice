@@ -1477,5 +1477,24 @@ int main()
     return 0;
 }
 ```
+### 48.clear alternate bits 
+```c
+#include<stdio.h>
+#include<stdlib.h>
 
+int main()
+{
+    int num;
+    printf("enter a number:\n");
+    scanf("%d",&num);
+    for(int i = 0;i < 32;i++)
+    {
+        if(i%2 == 0)
+        {
+            num = num & ~(1<<i);
+        }
+    }
+    printf("result : %d\n",num);
+}
+```
 
