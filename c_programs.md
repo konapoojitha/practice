@@ -73,6 +73,28 @@ int main()
     printf("clearcount :%d",clearcount);
 }
 ```
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdint.h>
+
+int main()
+{
+    int num,rem,count=0;
+    printf("enter the number:\n");
+    scanf("%d",&num);
+    while(num > 0)
+    {
+        rem = num%2;
+        if(rem == 1)
+        {
+            count++;
+        }
+        num = num/2;
+    }
+    printf("number of setbits :%d\n",count);
+}
+```
 ### 4.check number is power of 2
 ```c
 #include<stdio.h>
