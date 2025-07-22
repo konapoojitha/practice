@@ -1447,5 +1447,35 @@ int main()
     return 0;
 }
 ```
+### 47.add elemen to an array
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdint.h>
+
+int main()
+{
+    int n;
+    printf("initial value of n :%d\n",n);
+    printf("enter the number of elements:\n");
+    scanf("%d",&n);
+    int arr[n];
+    for(int i = 0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+    int new_ele;
+    printf("enter the new element\n");
+    scanf("%d",&new_ele);
+    arr[n] = new_ele;
+    n++;
+    printf("Array after adding element:\n");
+    for(int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+```
 
 
