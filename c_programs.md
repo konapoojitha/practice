@@ -74,6 +74,7 @@ int main()
 }
 ```
 ```c
+//count number of setbits wihout using bitwise
 #include<stdio.h>
 #include<stdlib.h>
 #include<stdint.h>
@@ -541,7 +542,7 @@ int main()
     
 }
 ```
-### 21.find a substring in a string and count
+### 21.find a substring in a sentence and count
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -957,6 +958,7 @@ int main()
 }
 ```
 ```c
+//using single variable
 #include<stdio.h>
 #include<stdlib.h>
 #include<stdint.h>
@@ -1228,6 +1230,7 @@ int main()
 }
 
 or
+//without using bitwise
 #include<stdio.h>
 #include<stdlib.h>
 
