@@ -1556,4 +1556,31 @@ int main() {
     return 0;
 }
 ```
+### 50.to add 1 to a given number using bitwise
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+  int num;
+  printf("enter a number:\n");
+  scanf("%d",&num);
+  
+  for(int i = 0;i<32;i++)
+  {
+      int mask = 1<<i;
+      if((num & mask) != 0) 
+      {
+          num = num & ~(mask);
+      }
+      else
+      {
+          num = num | mask;
+          break;
+      }
+  }
+  printf("result:%d\n",num);
+}
+```
 
