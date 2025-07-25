@@ -1500,4 +1500,60 @@ int main()
     printf("result : %d\n",num);
 }
 ```
+### 49.replace 0's in a decimal number with 1's
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num,digit,res = 0,place = 1;
+    printf("enter the number:\n");
+    scanf("%d",&num);
+    
+    if(num == 0)
+    {
+        num = 1;
+    }
+    else
+    {
+        while(num > 0)
+        {
+            digit = num %10;
+            if(digit == 0)
+            {
+                digit = 1;
+            }
+            res += digit * place;
+            place *= 10;
+            num = num/10;
+        }
+    }
+    printf("result:%d\n",res);
+}
+```
+```c
+or
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    int num;
+    char str[20];
+    printf("Enter number: ");
+    scanf("%d", &num);
+
+    sprintf(str, "%d", num);  // Convert int to string
+
+    for (int i = 0; str[i]; i++) {
+        if (str[i] == '0') str[i] = '1';
+    }
+
+    int result = atoi(str);  // Convert back to int
+    printf("Result: %d\n", result);
+
+    return 0;
+}
+```
 
