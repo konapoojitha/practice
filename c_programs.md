@@ -1606,4 +1606,30 @@ int main()
     return 0;
 }
 ```
+### 51.program to remove white spaces in a string without using another array
+```c
+
+#include<stdio.h>
+#include<string.h>
+
+int main()
+{
+    char str[100];
+    fgets(str,100,stdin);
+    int len=strlen(str);
+    for(int i=0;i<len;i++)
+    {
+        if(str[i]==' ')
+        {
+        for(int j=i;j<len-1;j++)
+        {
+            str[j]=str[j+1];
+        }
+        i--;
+        len--;
+    }
+    }
+    printf("%s",str);
+}
+```
 
