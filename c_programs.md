@@ -1668,4 +1668,21 @@ int main()
     printf("result:%s\n",str);   
 }
 ```
+### 53.code to print hello world
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    if(printf("hello ") == 0)
+    {
+        printf("hello");
+    }
+    else
+    {
+        printf("world");
+    }
+}
+```
 
