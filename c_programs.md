@@ -1685,4 +1685,88 @@ int main()
     }
 }
 ```
+### 54.character with highest frequency
+```c
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    int n;
+    printf("enter the size of sentence:\n");
+    scanf("%d",&n);
+    char str[n],freq;
+    int arr[n],count = 0,maxcount = 0;
+    printf("enter the string:\n");
+    getchar();
+    fgets(str,n+1,stdin);
+    int i = 0;
+    int len = strlen(str);
+    for(i = 0;i<len;i++)
+    {
+        if (str[i] == ' ' || str[i] == '\n') 
+        {
+          continue;
+        }
+        count = 1;
+        for(int j = 0;j<len;j++)
+        {
+            if(str[i] == str[j])
+            {
+                count++; 
+            }
+        }
+        if(maxcount < count)
+        {
+            maxcount = count;
+            freq = str[i];
+        }
+    }
+    printf("frequency of character:%c\n",freq);
+    return 0;
+}
+```
+or
+```
+#include<stdio.h>
+#include<string.h>
+int main()
+{
+    char str[100];
+    fgets(str,100,stdin);
+    char maxchar;
+    str[strcspn(str,"\n")]='\0';
+    //scanf("%s",str);
+    int visited[100]={0};
+    int max=0;
+    for(int i=0;str[i]!='\0';i++)
+    {
+        if(str[i]==' ')
+        {
+            continue;
+        }
+        if(visited[i]==1)
+        {
+            continue;
+        }
+        int count=0;
+        for(int j=0;str[j]!='\0';j++)
+        {
+            if(str[i]==str[j])
+            {
+                count++;
+                visited[j]=1;
+            }
+        }
+        if(count>max)
+        {
+            max=count;
+            maxchar=str[i];
+        }
+    }
+      printf("%c count is %d\n",maxchar,max);
+}
+```
 
