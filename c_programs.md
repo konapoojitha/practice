@@ -1769,4 +1769,40 @@ int main()
       printf("%c count is %d\n",maxchar,max);
 }
 ```
+### 55.move all the zeros to right side of the array
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int n,count = 0;
+    printf("enter the number of elements:");
+    scanf("%d",&n);
+    int arr[n];
+    for(int i = 0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+    for(int i = 0;i<n-count;i++)
+    {
+        if(arr[i] == 0)
+        {
+            for(int j = i;j<n-1;j++)
+            {
+               arr[j] = arr[j+1];
+               //arr[n-1] = 0;
+            }
+            arr[n-1] = 0;
+            count++;
+            i--;
+        }
+    }
+    printf("array elements:\n");
+    for(int i = 0;i<n;i++)
+    {
+        printf("%d ",arr[i]);
+    }
+}
+```
 
