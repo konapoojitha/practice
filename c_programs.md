@@ -1805,4 +1805,27 @@ int main()
     }
 }
 ```
+### 56.remove special characters from a sentence,print only alphabets
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    int n;
+    printf("enter the number of characters\n");
+    scanf("%d",&n);
+    getchar();
+    char str[n];
+    fgets(str,n+1,stdin);
+    for(int i = 0;str[i] != '\0';i++)
+    {
+       if((str[i] >= 65 && str[i] <= 90) || str[i] >= 97 && str[i] <= 122)
+       {
+           printf("%c",str[i]);
+       }
+    }
+}
+```
 
