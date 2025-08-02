@@ -1060,7 +1060,23 @@ int main()
 ```
 ### 33.subtraction of two numbers
 ```c
-code
+#include<stdio.h>
+int main()
+{
+        int a;
+        int b;
+        scanf("%d %d",&a,&b);
+        int carry=0;
+        b=~b+1;
+
+        while(b!=0)
+        {
+                carry=a&b;
+                a=a^b;
+                b=carry<<1;
+        }
+        printf("%d",a);
+}
 ```
 ### 34.count substrings in a string
 ```c
