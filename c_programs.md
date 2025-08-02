@@ -1828,4 +1828,34 @@ int main()
     }
 }
 ```
+### 57.find pairs of sum in an array
+```c
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+int main()
+{
+    int n;
+    printf("enter the number of elements\n");
+    scanf("%d",&n);
+    int arr[n];
+    int sum = 6;
+    for(int i = 0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+    for(int i = 0;i<n;i++)
+    {
+        for(int j = i+1;j<n;j++)
+        {
+          if(arr[i] + arr[j] == sum)
+          {
+            printf("%d %d\n",arr[i],arr[j]);
+            break;
+          }
+        }
+    }
+}
+```
 
