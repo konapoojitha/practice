@@ -1874,4 +1874,49 @@ int main()
     }
 }
 ```
+### 58.perform xor operation without using xor operator
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int num1,num2;
+    printf("enter the numbers:\n");
+    scanf("%d%d",&num1,&num2);
+    int bin[32];
+    int i = 0;
+    while(num1 !=0 || num2 != 0)
+    {
+        if(((num1 & 1) == 0 && (num2 & 1) == 1) || ((num1 & 1) == 1 && (num2 & 1) == 0))
+        {
+            bin[i] = 1;
+        }
+        else
+        {
+            bin[i] = 0;
+        }
+        num1 = num1>>1;
+        num2 = num2>>1;
+        i++;
+    }
+    for(int j = i-1;j>=0;j--)
+    {
+        printf("%d",bin[j]);
+    }
+    int result = binaryToDecimal(bin,i);
+    printf("\ndecimal value:%d\n",result);
+}
+
+int binaryToDecimal(int bin[], int n)
+{
+    int dec = 0, base = 1;
+    for (int i = n - 1; i >= 0; i--)   
+    {
+        dec += bin[i] * base;
+        base *= 2;
+    }
+    return dec;
+}
+```
 
