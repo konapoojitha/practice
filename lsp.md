@@ -128,4 +128,89 @@ close(fd2);
 close(fd3);
 }
 ```
+### Synchronisation of 3 arrays using Conditional variables
+```c
+#include <stdio.h>
+#include <pthread.h>
+#include <stdlib.h>
 
+int arr[10];
+int arr1[10];
+int arr2[10];
+
+pthread_mutex_t mtx;
+pthread_cond_t cond;
+int id = 0;
+
+void *th1(void *args)
+{
+    pthread_mutex_lock(&mtx);
+    for (int i = 0; i < 10; i++)
+    {
+            scanf("%d",&arr[i]);
+    }
+    id = 1;
+    pthread_cond_signal(&cond);
+    pthread_mutex_unlock(&mtx);
+    return NULL;
+}
+
+void *th2(void *args)
+{
+    pthread_mutex_lock(&mtx);
+    while (id != 1)
+        pthread_cond_wait(&cond, &mtx);
+
+    for (int i = 0; i < 10; i++)
+    {
+        arr1[i] = arr[i];
+    }
+    printf("the array elements: ");
+    for (int i = 0; i < 10; i++)
+    {
+        printf("%d ", arr1[i]);
+    }
+    printf("\n");
+
+    id = 2;
+    pthread_cond_signal(&cond);
+    pthread_mutex_unlock(&mtx);
+    return NULL;
+}
+
+void *th3(void *args)
+{
+    pthread_mutex_lock(&mtx);
+    while (id != 2)
+        pthread_cond_wait(&cond, &mtx);
+
+    printf("the reverse elements: ");
+    for (int i = 9; i >= 0; i--)
+    {
+        arr2[i] = arr1[i];
+        printf("%d ", arr2[i]);
+    }
+    printf("\n");
+
+    pthread_mutex_unlock(&mtx);
+    return NULL;
+}
+
+int main()
+{
+    pthread_t t1, t2, t3;
+
+    //pthread_mutex_init(&mtx, NULL);
+    //pthread_cond_init(&cond, NULL);
+
+    pthread_create(&t1, NULL, th1, NULL);
+    pthread_create(&t2, NULL, th2, NULL);
+    pthread_create(&t3, NULL, th3, NULL);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+    pthread_join(t3, NULL);
+
+    return 0;
+}
+```
