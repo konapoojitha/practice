@@ -1919,4 +1919,72 @@ int binaryToDecimal(int bin[], int n)
     return dec;
 }
 ```
+### circular linkedlist
+```c
+#include<stdio.h>
+#include<stdlib.h>
+
+struct linkedlist{
+        int data;
+        struct linkedlist *link;
+};
+
+struct linkedlist *head = NULL;
+
+void list_creation()
+{
+        static struct linkedlist *temp = NULL;
+        struct linkedlist *newnode = NULL;
+        int num_of_nodes;
+        printf("enter the number of nodes :");
+        scanf("%d",&num_of_nodes);
+        for(int i = 0;i<num_of_nodes;i++)
+        {
+                newnode = (struct linkedlist *)malloc(sizeof(struct linkedlist));
+                if(newnode == NULL)
+                {
+                        printf("error while creating node\n");
+                        return 1;
+                }
+                int value;
+                printf("enter the value:");
+                scanf("%d",&value);
+                newnode->data = value;
+                newnode->link = NULL;
+                if(head == NULL)
+                {
+                        head = temp = newnode;
+                }
+                else
+                {
+                        temp->link = newnode;
+                        temp = newnode;
+                }
+                temp -> link = head;
+        }
+}
+
+void display()
+{
+        struct linkedlist *temp = head;
+        if(temp == NULL)
+        {
+                printf("list is empty\n");
+                return;
+        }
+        do{
+                printf("%d->",temp->data);
+                temp = temp->link;
+        }while(temp != head);
+        printf("head\n");
+}
+
+int main()
+{
+        list_creation();
+        display();
+        list_creation();
+        display();
+}
+```
 
